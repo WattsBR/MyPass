@@ -324,19 +324,19 @@
     <section class="lang-section active" data-lang-section="pt">
       <h1>Política de Privacidade</h1>
       <p>MyPass — seu cofre seguro de senhas e informações sensíveis.</p>
-      <p class="updated"><strong>Última atualização:</strong> 18 de agosto de 2026</p>
+      <p class="updated"><strong>Última atualização:</strong> 4 de dezembro de 2026</p>
     </section>
 
     <section class="lang-section" data-lang-section="en">
       <h1>Privacy Policy</h1>
       <p>MyPass — your secure vault for passwords and sensitive information.</p>
-      <p class="updated"><strong>Last updated:</strong> August 18, 2026</p>
+      <p class="updated"><strong>Last updated:</strong> December 4, 2026</p>
     </section>
 
     <section class="lang-section" data-lang-section="es">
       <h1>Política de Privacidad</h1>
       <p>MyPass — su bóveda segura para contraseñas e información sensible.</p>
-      <p class="updated"><strong>Última actualización:</strong> 18 de agosto de 2026</p>
+      <p class="updated"><strong>Última actualización:</strong> 4 de diciembre de 2026</p>
     </section>
   </div>
 
@@ -380,11 +380,11 @@
 
       <h2>5. Câmera e leitura de cartões</h2>
       <p>O MyPass pode utilizar a câmera para o recurso de leitura de cartões por OCR. A câmera somente é utilizada quando o usuário solicita esse recurso e concede a permissão correspondente.</p>
-      <p>O processamento de OCR é utilizado para extrair informações necessárias ao preenchimento dos campos do aplicativo. O MyPass não utiliza a câmera para monitoramento contínuo nem para publicidade.</p>
+      <p>O processamento de OCR é utilizado para extrair informações necessárias ao preenchimento dos campos do aplicativo e é feito no próprio dispositivo: as imagens da câmera não são enviadas para servidores. O MyPass não utiliza a câmera para monitoramento contínuo nem para publicidade.</p>
 
       <h2>6. Backup local e Google Drive</h2>
       <p>O aplicativo oferece recursos de backup e restauração. O usuário pode criar backups locais e, quando utilizar o recurso de nuvem, armazenar o arquivo de backup em seu próprio Google Drive.</p>
-      <p>O backup é um arquivo destinado à restauração dos dados do cofre. O MyPass não utiliza o Google Drive como banco de dados próprio nem vende ou compartilha os dados do usuário.</p>
+      <p>O backup é um arquivo criptografado com a senha mestra, destinado à restauração dos dados do cofre. Para isso, o MyPass solicita acesso apenas à pasta de dados do próprio aplicativo no Google Drive (escopo <em>drive.appdata</em>): essa pasta fica oculta e o aplicativo não tem acesso aos demais arquivos do usuário. O MyPass não utiliza o Google Drive como banco de dados próprio nem vende ou compartilha os dados do usuário.</p>
       <p>O uso do Google Drive está sujeito também às políticas e aos termos do Google. O usuário controla os arquivos armazenados em sua própria conta Google.</p>
 
       <h2>7. Importação e exportação de CSV</h2>
@@ -398,10 +398,14 @@
       <ul>
         <li>Google Play Services e Google Play, para recursos relacionados à plataforma Android e distribuição do aplicativo;</li>
         <li>Google Drive, quando o usuário escolher utilizar o backup em nuvem;</li>
-        <li>Google ML Kit, para o recurso de reconhecimento de texto utilizado pelo scanner, conforme o funcionamento da biblioteca integrada ao aplicativo;</li>
+        <li>Google ML Kit, para o recurso de reconhecimento de texto utilizado pelo scanner, executado no próprio dispositivo;</li>
+        <li>Firebase Crashlytics (Google), para relatórios de falhas do aplicativo;</li>
         <li>Google Play Billing, quando o usuário realizar uma compra de recursos PRO.</li>
       </ul>
       <p>Esses serviços possuem suas próprias políticas de privacidade e termos de uso.</p>
+
+      <h3>Relatórios de falhas (Firebase Crashlytics)</h3>
+      <p>Quando o aplicativo apresenta uma falha, o MyPass envia ao Firebase Crashlytics um relatório técnico para identificar e corrigir o problema. Esse relatório contém o registro técnico do erro, o modelo do aparelho, a versão do Android, a versão do aplicativo e um identificador aleatório da instalação. O relatório não contém senhas, a senha mestra, o conteúdo das entradas ou qualquer outro dado do cofre. Os relatórios são usados apenas para corrigir falhas, não para publicidade ou criação de perfis.</p>
 
       <h2>9. Compras e versão PRO</h2>
       <p>Quando o usuário adquirir recursos PRO, o processamento do pagamento é realizado pela infraestrutura de pagamento do Google Play. O MyPass não recebe nem armazena os dados completos do cartão ou outros dados financeiros utilizados pelo Google para processar a transação.</p>
@@ -414,7 +418,8 @@
         <li>não utiliza as senhas para publicidade ou criação de perfis;</li>
         <li>não coleta localização do usuário para funcionamento do cofre;</li>
         <li>não coleta contatos, mensagens ou histórico de navegação para fins de publicidade;</li>
-        <li>não armazena dados biométricos do usuário.</li>
+        <li>não armazena dados biométricos do usuário;</li>
+        <li>não utiliza ferramentas de análise de uso ou publicidade.</li>
       </ul>
 
       <h2>11. Compartilhamento de informações</h2>
@@ -429,6 +434,7 @@
 
       <h2>14. Direitos do usuário</h2>
       <p>Como os dados do cofre são mantidos localmente no dispositivo sob controle do usuário, o usuário pode visualizar, editar, exportar ou excluir seus próprios dados por meio dos recursos disponibilizados pelo aplicativo. Backups e arquivos exportados devem ser administrados pelo próprio usuário.</p>
+      <p>Para excluir os dados: a desinstalação do aplicativo apaga o cofre do dispositivo. Os backups na nuvem podem ser apagados no Google Drive, em <em>Configurações → Gerenciar apps → MyPass → Excluir dados ocultos do app</em>. Arquivos de backup (.BKP) e CSV salvos no dispositivo devem ser apagados pelo próprio usuário.</p>
 
       <h2>15. Alterações nesta Política</h2>
       <p>Esta Política de Privacidade poderá ser atualizada para refletir alterações no aplicativo, nos serviços utilizados ou nas exigências legais. A versão atualizada será disponibilizada nesta página.</p>
@@ -478,11 +484,11 @@
 
       <h2>5. Camera and Card Scanning</h2>
       <p>MyPass may use the camera for its card-scanning OCR feature. The camera is used only when the user requests the feature and grants the corresponding permission.</p>
-      <p>OCR is used to extract information needed to populate application fields. MyPass does not use the camera for continuous monitoring or advertising.</p>
+      <p>OCR is used to extract information needed to populate application fields and runs on the device itself: camera images are not sent to servers. MyPass does not use the camera for continuous monitoring or advertising.</p>
 
       <h2>6. Local Backup and Google Drive</h2>
       <p>The application provides backup and restore features. Users may create local backups and, when choosing the cloud feature, store a backup file in their own Google Drive.</p>
-      <p>The backup is intended to restore vault data. MyPass does not use Google Drive as its own database and does not sell or share the user's vault data.</p>
+      <p>The backup is a file encrypted with the master password, intended to restore vault data. For this, MyPass requests access only to the application's own data folder in Google Drive (the <em>drive.appdata</em> scope): this folder is hidden and the application cannot access the user's other files. MyPass does not use Google Drive as its own database and does not sell or share the user's vault data.</p>
       <p>Use of Google Drive is also subject to Google's own privacy policies and terms. Users control files stored in their own Google account.</p>
 
       <h2>7. CSV Import and Export</h2>
@@ -496,10 +502,14 @@
       <ul>
         <li>Google Play Services and Google Play, for Android platform and distribution-related functionality;</li>
         <li>Google Drive, when the user chooses cloud backup;</li>
-        <li>Google ML Kit, for the text-recognition feature used by the scanner, according to the behavior of the library integrated into the application;</li>
+        <li>Google ML Kit, for the text-recognition feature used by the scanner, running on the device;</li>
+        <li>Firebase Crashlytics (Google), for application crash reports;</li>
         <li>Google Play Billing, when the user purchases PRO features.</li>
       </ul>
       <p>These services have their own privacy policies and terms of use.</p>
+
+      <h3>Crash Reports (Firebase Crashlytics)</h3>
+      <p>When the application crashes, MyPass sends a technical report to Firebase Crashlytics so the problem can be identified and fixed. The report contains the technical error log, the device model, the Android version, the application version and a random installation identifier. It does not contain passwords, the master password, entry contents or any other vault data. Reports are used only to fix crashes, not for advertising or profiling.</p>
 
       <h2>9. Purchases and PRO Version</h2>
       <p>When a user purchases PRO features, payment processing is handled by the Google Play payment infrastructure. MyPass does not receive or store the complete card details or other financial information used by Google to process the transaction.</p>
@@ -512,7 +522,8 @@
         <li>does not use passwords for advertising or profiling;</li>
         <li>does not collect the user's location for vault functionality;</li>
         <li>does not collect contacts, messages or browsing history for advertising purposes;</li>
-        <li>does not store the user's biometric data.</li>
+        <li>does not store the user's biometric data;</li>
+        <li>does not use usage-analytics or advertising tools.</li>
       </ul>
 
       <h2>11. Information Sharing</h2>
@@ -527,6 +538,7 @@
 
       <h2>14. User Rights</h2>
       <p>Because vault data is stored locally on the user's device under the user's control, users can view, edit, export or delete their own data using the application's available features. Backups and exported files remain under the user's responsibility.</p>
+      <p>To delete your data: uninstalling the application erases the vault from the device. Cloud backups can be deleted in Google Drive under <em>Settings → Manage apps → MyPass → Delete hidden app data</em>. Backup (.BKP) and CSV files saved on the device must be deleted by the user.</p>
 
       <h2>15. Changes to This Policy</h2>
       <p>This Privacy Policy may be updated to reflect changes to the application, the services it uses, or applicable legal requirements. The current version will be made available on this page.</p>
@@ -576,11 +588,11 @@
 
       <h2>5. Cámara y escaneo de tarjetas</h2>
       <p>MyPass puede utilizar la cámara para su función de escaneo de tarjetas mediante OCR. La cámara se utiliza únicamente cuando el usuario solicita esta función y concede el permiso correspondiente.</p>
-      <p>El OCR se utiliza para extraer la información necesaria para completar campos de la aplicación. MyPass no utiliza la cámara para vigilancia continua ni publicidad.</p>
+      <p>El OCR se utiliza para extraer la información necesaria para completar campos de la aplicación y se ejecuta en el propio dispositivo: las imágenes de la cámara no se envían a servidores. MyPass no utiliza la cámara para vigilancia continua ni publicidad.</p>
 
       <h2>6. Copia de seguridad local y Google Drive</h2>
       <p>La aplicación ofrece funciones de copia de seguridad y restauración. El usuario puede crear copias locales y, cuando utilice la función en la nube, almacenar un archivo de copia de seguridad en su propio Google Drive.</p>
-      <p>La copia de seguridad está destinada a restaurar los datos de la bóveda. MyPass no utiliza Google Drive como su propia base de datos y no vende ni comparte los datos de la bóveda del usuario.</p>
+      <p>La copia de seguridad es un archivo cifrado con la contraseña maestra, destinado a restaurar los datos de la bóveda. Para ello, MyPass solicita acceso únicamente a la carpeta de datos de la propia aplicación en Google Drive (ámbito <em>drive.appdata</em>): esta carpeta está oculta y la aplicación no tiene acceso a los demás archivos del usuario. MyPass no utiliza Google Drive como su propia base de datos y no vende ni comparte los datos de la bóveda del usuario.</p>
       <p>El uso de Google Drive también está sujeto a las políticas de privacidad y condiciones de Google. El usuario controla los archivos almacenados en su propia cuenta de Google.</p>
 
       <h2>7. Importación y exportación CSV</h2>
@@ -594,10 +606,14 @@
       <ul>
         <li>Google Play Services y Google Play, para funciones relacionadas con la plataforma Android y la distribución de la aplicación;</li>
         <li>Google Drive, cuando el usuario elige utilizar la copia de seguridad en la nube;</li>
-        <li>Google ML Kit, para la función de reconocimiento de texto utilizada por el escáner, de acuerdo con el funcionamiento de la biblioteca integrada en la aplicación;</li>
+        <li>Google ML Kit, para la función de reconocimiento de texto utilizada por el escáner, ejecutada en el propio dispositivo;</li>
+        <li>Firebase Crashlytics (Google), para informes de fallos de la aplicación;</li>
         <li>Google Play Billing, cuando el usuario compra funciones PRO.</li>
       </ul>
       <p>Estos servicios tienen sus propias políticas de privacidad y condiciones de uso.</p>
+
+      <h3>Informes de fallos (Firebase Crashlytics)</h3>
+      <p>Cuando la aplicación presenta un fallo, MyPass envía a Firebase Crashlytics un informe técnico para identificar y corregir el problema. El informe contiene el registro técnico del error, el modelo del dispositivo, la versión de Android, la versión de la aplicación y un identificador aleatorio de la instalación. No contiene contraseñas, la contraseña maestra, el contenido de los registros ni ningún otro dato de la bóveda. Los informes se utilizan solo para corregir fallos, no para publicidad ni creación de perfiles.</p>
 
       <h2>9. Compras y versión PRO</h2>
       <p>Cuando un usuario compra funciones PRO, el procesamiento del pago se realiza mediante la infraestructura de pagos de Google Play. MyPass no recibe ni almacena los datos completos de la tarjeta ni otra información financiera utilizada por Google para procesar la transacción.</p>
@@ -610,7 +626,8 @@
         <li>no utiliza contraseñas para publicidad o creación de perfiles;</li>
         <li>no recopila la ubicación del usuario para el funcionamiento de la bóveda;</li>
         <li>no recopila contactos, mensajes ni historial de navegación con fines publicitarios;</li>
-        <li>no almacena los datos biométricos del usuario.</li>
+        <li>no almacena los datos biométricos del usuario;</li>
+        <li>no utiliza herramientas de análisis de uso ni de publicidad.</li>
       </ul>
 
       <h2>11. Compartición de información</h2>
@@ -625,6 +642,7 @@
 
       <h2>14. Derechos del usuario</h2>
       <p>Como los datos de la bóveda se almacenan localmente en el dispositivo del usuario bajo su control, el usuario puede consultar, editar, exportar o eliminar sus propios datos mediante las funciones disponibles de la aplicación. Las copias de seguridad y los archivos exportados permanecen bajo responsabilidad del usuario.</p>
+      <p>Para eliminar sus datos: al desinstalar la aplicación se borra la bóveda del dispositivo. Las copias en la nube pueden eliminarse en Google Drive, en <em>Configuración → Administrar aplicaciones → MyPass → Eliminar datos ocultos de la aplicación</em>. Los archivos de copia (.BKP) y CSV guardados en el dispositivo deben ser eliminados por el usuario.</p>
 
       <h2>15. Cambios en esta Política</h2>
       <p>Esta Política de Privacidad puede actualizarse para reflejar cambios en la aplicación, en los servicios utilizados o en los requisitos legales aplicables. La versión vigente estará disponible en esta página.</p>
