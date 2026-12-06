@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MyPass — cofre seguro de senhas para Android. Secure password vault for Android. Bóveda segura de contraseñas para Android.">
+<title>MyPass — Secure Password Vault</title>
+<link rel="icon" type="image/png" href="MyPass.logo.png">
+<style>
+  :root {
+    --navy: #08142f;
+    --blue: #2f78ff;
+    --text: #172033;
+    --muted: #667085;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --line: #e5eaf2;
+    --success: #10b981;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(8, 20, 47, .97);
+    border-bottom: 1px solid rgba(255,255,255,.10);
+  }
+
+  .topbar-inner {
+    max-width: 1040px;
+    margin: auto;
+    min-height: 74px;
+    padding: 10px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+  }
+
+  .brand img { width: 50px; height: 50px; border-radius: 13px; }
+  .brand-name { font-size: 1.22rem; font-weight: 750; }
+  .brand-sub { display: block; color: #a9b8d5; font-size: .74rem; margin-top: -2px; }
+
+  .languages { display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+
+  .lang-btn {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.07);
+    color: #dce7ff;
+    border-radius: 10px;
+    padding: 7px 11px;
+    cursor: pointer;
+    font: inherit;
+    font-size: .83rem;
+    font-weight: 650;
+  }
+
+  .lang-btn:hover { background: rgba(255,255,255,.13); }
+  .lang-btn.active { background: var(--blue); border-color: var(--blue); color: white; }
+
+  main { max-width: 900px; margin: 38px auto 60px; padding: 0 20px; }
+
+  .hero {
+    background: linear-gradient(135deg, var(--navy), #123b86);
+    color: white;
+    border-radius: 22px;
+    padding: 38px 34px;
+    box-shadow: 0 16px 45px rgba(10, 30, 70, .18);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .hero img {
+    width: 132px;
+    height: 132px;
+    border-radius: 28px;
+    flex: 0 0 auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+
+  .hero h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; }
+  .hero p { margin: 0; color: #d5e1fa; max-width: 620px; }
+
+  .badge {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.22);
+    font-size: .85rem;
+    color: #e7efff;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 30px 34px;
+    box-shadow: 0 8px 30px rgba(16, 32, 64, .06);
+    margin-bottom: 22px;
+  }
+
+  .card h2 { color: var(--navy); font-size: 1.3rem; margin: 0 0 14px; }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 26px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .features li { padding-left: 26px; position: relative; }
+  .features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--success);
+    font-weight: 800;
+  }
+  .features strong { display: block; color: var(--navy); }
+  .features span { color: var(--muted); font-size: .95rem; }
+
+  .notice {
+    border-left: 4px solid var(--success);
+    background: #effcf7;
+    padding: 14px 16px;
+    border-radius: 9px;
+    margin: 0;
+  }
+
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+
+  .link-btn {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 11px;
+    background: var(--blue);
+    color: white;
+    text-decoration: none;
+    font-weight: 650;
+  }
+
+  .link-btn.secondary { background: #eef3ff; color: #1d4ed8; }
+
+  .lang-section { display: none; }
+  .lang-section.active { display: block; }
+
+  footer { text-align: center; color: var(--muted); font-size: .82rem; margin-top: 24px; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 650px) {
+    .topbar-inner { flex-direction: column; align-items: flex-start; padding: 10px 16px 12px; }
+    .hero { flex-direction: column; text-align: center; padding: 28px 22px; }
+    .hero img { width: 104px; height: 104px; }
+    .card { padding: 24px 20px; }
+    .features { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./">
+      <img src="MyPass.logo.png" alt="MyPass logo">
+      <span>
+        <span class="brand-name">MyPass</span>
+        <span class="brand-sub">Secure Password Vault</span>
+      </span>
+    </a>
+    <nav class="languages" aria-label="Language selection">
+      <button class="lang-btn active" data-lang="pt" type="button">PT-BR</button>
+      <button class="lang-btn" data-lang="en" type="button">EN</button>
+      <button class="lang-btn" data-lang="es" type="button">ES</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ========================= PORTUGUÊS ========================= -->
+  <section class="lang-section active" data-lang-section="pt">
+    <div class="hero">
+      <img src="MyPass.logo.png" alt="Ícone do MyPass">
+      <div>
+        <h1>MyPass</h1>
+        <p>Cofre seguro de senhas e informações sensíveis para Android. Seus dados ficam criptografados no seu aparelho, protegidos pela sua senha mestra.</p>
+        <span class="badge">Android · Português, English, Español</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>O que o MyPass faz</h2>
+      <ul class="features">
+        <li><strong>Cofre criptografado</strong><span>Banco de dados protegido com SQLCipher e criptografia AES-256.</span></li>
+        <li><strong>Senha mestra e biometria</strong><span>Desbloqueio pela senha mestra ou pela biometria do Android.</span></li>
+        <li><strong>Categorias livres</strong><span>Sites, aplicativos, bancos, cartões, e-mails, chaves de API e categorias criadas por você.</span></li>
+        <li><strong>Análise de senhas</strong><span>Indica senhas fracas, regulares, repetidas e antigas.</span></li>
+        <li><strong>Busca rápida</strong><span>Encontra entradas pelo nome, pela categoria e pelos campos.</span></li>
+        <li><strong>Leitura de cartões</strong><span>Preenche dados de cartões pela câmera, com reconhecimento de texto feito no próprio aparelho.</span></li>
+        <li><strong>Backup criptografado</strong><span>Backup local e no seu próprio Google Drive, protegido pela senha mestra.</span></li>
+        <li><strong>Proteção de tela</strong><span>Bloqueio de capturas de tela e bloqueio automático por inatividade.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Privacidade</h2>
+      <p class="notice">O MyPass não envia suas senhas nem o conteúdo do cofre para servidores próprios. O backup na nuvem, quando você escolhe usá-lo, fica na pasta privada do aplicativo no seu Google Drive e é criptografado com a sua senha mestra.</p>
+      <div class="links" style="margin-top:16px">
+        <a class="link-btn" href="privacy-policy.html">Política de Privacidade</a>
+        <a class="link-btn secondary" href="mailto:meu.com@gmail.com">Contato: meu.com@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ENGLISH ============================ -->
+  <section class="lang-section" data-lang-section="en">
+    <div class="hero">
+      <img src="MyPass.logo.png" alt="MyPass icon">
+      <div>
+        <h1>MyPass</h1>
+        <p>A secure vault for passwords and sensitive information on Android. Your data stays encrypted on your device, protected by your master password.</p>
+        <span class="badge">Android · Português, English, Español</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>What MyPass does</h2>
+      <ul class="features">
+        <li><strong>Encrypted vault</strong><span>Database protected with SQLCipher and AES-256 encryption.</span></li>
+        <li><strong>Master password and biometrics</strong><span>Unlock with your master password or Android biometrics.</span></li>
+        <li><strong>Flexible categories</strong><span>Websites, apps, banks, cards, email, API keys and categories you create.</span></li>
+        <li><strong>Password analysis</strong><span>Flags weak, fair, reused and old passwords.</span></li>
+        <li><strong>Fast search</strong><span>Finds entries by name, category and fields.</span></li>
+        <li><strong>Card scanning</strong><span>Fills in card details with the camera, using on-device text recognition.</span></li>
+        <li><strong>Encrypted backup</strong><span>Local backup and backup to your own Google Drive, protected by your master password.</span></li>
+        <li><strong>Screen protection</strong><span>Blocks screenshots and locks automatically after inactivity.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Privacy</h2>
+      <p class="notice">MyPass does not send your passwords or vault contents to its own servers. Cloud backup, when you choose to use it, is stored in the app's private folder in your own Google Drive and is encrypted with your master password.</p>
+      <div class="links" style="margin-top:16px">
+        <a class="link-btn" href="privacy-policy.html">Privacy Policy</a>
+        <a class="link-btn secondary" href="mailto:meu.com@gmail.com">Contact: meu.com@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ESPAÑOL ============================ -->
+  <section class="lang-section" data-lang-section="es">
+    <div class="hero">
+      <img src="MyPass.logo.png" alt="Icono de MyPass">
+      <div>
+        <h1>MyPass</h1>
+        <p>Bóveda segura de contraseñas e información sensible para Android. Sus datos permanecen cifrados en su dispositivo, protegidos por su contraseña maestra.</p>
+        <span class="badge">Android · Português, English, Español</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Qué hace MyPass</h2>
+      <ul class="features">
+        <li><strong>Bóveda cifrada</strong><span>Base de datos protegida con SQLCipher y cifrado AES-256.</span></li>
+        <li><strong>Contraseña maestra y biometría</strong><span>Desbloqueo con la contraseña maestra o con la biometría de Android.</span></li>
+        <li><strong>Categorías libres</strong><span>Sitios web, aplicaciones, bancos, tarjetas, correos, claves de API y categorías creadas por usted.</span></li>
+        <li><strong>Análisis de contraseñas</strong><span>Señala contraseñas débiles, regulares, repetidas y antiguas.</span></li>
+        <li><strong>Búsqueda rápida</strong><span>Encuentra registros por nombre, categoría y campos.</span></li>
+        <li><strong>Lectura de tarjetas</strong><span>Completa los datos de tarjetas con la cámara, con reconocimiento de texto en el propio dispositivo.</span></li>
+        <li><strong>Copia de seguridad cifrada</strong><span>Copia local y en su propio Google Drive, protegida por la contraseña maestra.</span></li>
+        <li><strong>Protección de pantalla</strong><span>Bloquea capturas de pantalla y se bloquea automáticamente por inactividad.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Privacidad</h2>
+      <p class="notice">MyPass no envía sus contraseñas ni el contenido de la bóveda a servidores propios. La copia en la nube, cuando decide usarla, se guarda en la carpeta privada de la aplicación en su propio Google Drive y está cifrada con su contraseña maestra.</p>
+      <div class="links" style="margin-top:16px">
+        <a class="link-btn" href="privacy-policy.html">Política de Privacidad</a>
+        <a class="link-btn secondary" href="mailto:meu.com@gmail.com">Contacto: meu.com@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    MyPass · © 2026 · <a href="privacy-policy.html">Privacy Policy</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  const buttons = document.querySelectorAll(".lang-btn");
+  const sections = document.querySelectorAll(".lang-section");
+
+  function setLanguage(lang) {
+    buttons.forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.lang === lang);
+      btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+    });
+    sections.forEach(section => {
+      section.classList.toggle("active", section.dataset.langSection === lang);
+    });
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+    try { localStorage.setItem("mypass-policy-language", lang); } catch (_) {}
+  }
+
+  buttons.forEach(btn => btn.addEventListener("click", () => setLanguage(btn.dataset.lang)));
+
+  let saved = "pt";
+  try {
+    const value = localStorage.getItem("mypass-policy-language");
+    if (["pt", "en", "es"].includes(value)) saved = value;
+    else if ((navigator.language || "").toLowerCase().startsWith("es")) saved = "es";
+    else if (!(navigator.language || "").toLowerCase().startsWith("pt")) saved = "en";
+  } catch (_) {}
+  setLanguage(saved);
+})();
+</script>
+</body>
+</html>
